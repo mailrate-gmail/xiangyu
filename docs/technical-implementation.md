@@ -368,13 +368,37 @@ sudo mysql < docs/dev-seed.sql
 | student | STUDENT | 班级成员 |
 | teacher | TEACHER | 班主任 |
 
-### 7. 授权数据库用户
+### 7. 初始化演示数据
+
+如果需要在页面中展示更完整的业务效果，可继续导入演示数据：
+
+```bash
+sudo mysql < docs/demo-data.sql
+```
+
+`demo-data.sql` 会写入一组具有关联关系的演示数据，包括：
+
+- 2 个班级，用于演示班级数据隔离；
+- 多个学生、班级管理员、班主任账号；
+- 用户与角色关联关系；
+- 班级日志与日志作者、审核人关联；
+- 相册与照片关联；
+- 照片与上传人、审核人、所属相册关联；
+- 通知与发布班主任关联；
+- 评论与被评论对象关联；
+- 点赞与被点赞对象关联；
+- 月度回顾与班级、创建人关联；
+- 操作日志与操作用户关联。
+
+该脚本使用固定 ID 和 `ON DUPLICATE KEY UPDATE`，可重复执行，不会重复生成多份相同演示数据。
+
+### 8. 授权数据库用户
 
 ```bash
 sudo mysql -e "GRANT ALL PRIVILEGES ON class_memory.* TO 'sch'@'localhost'; GRANT ALL PRIVILEGES ON class_memory.* TO 'sch'@'127.0.0.1'; FLUSH PRIVILEGES;"
 ```
 
-### 8. 启动后端服务
+### 9. 启动后端服务
 
 进入后端目录：
 
@@ -408,7 +432,7 @@ curl http://127.0.0.1:18080/api/health
 }
 ```
 
-### 9. 启动前端服务
+### 10. 启动前端服务
 
 进入前端目录：
 
@@ -434,7 +458,7 @@ npm run dev
 http://127.0.0.1:5173
 ```
 
-### 10. 构建验证
+### 11. 构建验证
 
 后端构建：
 
@@ -701,11 +725,14 @@ backend/src/main/java/com/classmemory/log/
 ```text
 docs/database.sql
 docs/dev-seed.sql
+docs/demo-data.sql
 ```
 
 `database.sql` 用于创建完整数据库结构。
 
-`dev-seed.sql` 用于创建开发测试数据。
+`dev-seed.sql` 用于创建基础开发测试账号。
+
+`demo-data.sql` 用于创建完整演示数据，覆盖班级、用户、日志、相册、照片、评论、点赞、通知、月度回顾和操作日志等关联业务场景。
 
 ---
 
