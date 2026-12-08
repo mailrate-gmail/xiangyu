@@ -15,6 +15,7 @@
 ```bash
 sudo mysql < ../docs/database.sql
 sudo mysql < ../docs/dev-seed.sql
+sudo mysql < ../docs/demo-data.sql
 sudo mysql -e "GRANT ALL PRIVILEGES ON class_memory.* TO 'sch'@'localhost'; GRANT ALL PRIVILEGES ON class_memory.* TO 'sch'@'127.0.0.1'; FLUSH PRIVILEGES;"
 ```
 

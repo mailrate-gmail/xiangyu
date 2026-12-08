@@ -18,6 +18,7 @@ xiangyu
 ```bash
 sudo mysql < docs/database.sql
 sudo mysql < docs/dev-seed.sql
+sudo mysql < docs/demo-data.sql
 sudo mysql -e "GRANT ALL PRIVILEGES ON class_memory.* TO 'sch'@'localhost'; GRANT ALL PRIVILEGES ON class_memory.* TO 'sch'@'127.0.0.1'; FLUSH PRIVILEGES;"
 ```
 
@@ -54,6 +55,7 @@ npm run dev
 
 - [技术实现文档](docs/technical-implementation.md)
 - [数据库初始化 SQL](docs/database.sql)
+- [演示数据 SQL](docs/demo-data.sql)
 - [接口清单](docs/api-list.md)
 - [权限矩阵](docs/permission-matrix.md)
 
