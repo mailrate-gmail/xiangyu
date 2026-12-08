@@ -1,0 +1,21 @@
+# Java / Maven
+backend/target/
+*.class
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs and env
+*.log
+.env
+.env.*
+!.env.example
+
+# Uploads
+uploads/

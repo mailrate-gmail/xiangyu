@@ -1,6 +1,55 @@
 # 班级日志与电子相册管理系统设计文档
 
 
+
+## 项目代码结构
+
+```text
+xiangyu
+├── backend/   Spring Boot 后端服务
+├── frontend/  Vue 前端应用
+└── docs/      需求、数据库、接口和权限文档
+```
+
+## 本地开发快速启动
+
+### 1. 初始化数据库
+
+```bash
+sudo mysql < docs/database.sql
+sudo mysql < docs/dev-seed.sql
+sudo mysql -e "GRANT ALL PRIVILEGES ON class_memory.* TO 'sch'@'localhost'; GRANT ALL PRIVILEGES ON class_memory.* TO 'sch'@'127.0.0.1'; FLUSH PRIVILEGES;"
+```
+
+开发测试账号密码均为 `xiangyu`：
+
+| 用户名 | 角色 |
+|---|---|
+| admin | 班级管理员 |
+| student | 班级成员 |
+| teacher | 班主任 |
+
+### 2. 启动后端
+
+```bash
+cd backend
+DB_PASSWORD=xiangyu \
+JWT_SECRET=please-change-this-secret-to-at-least-32-chars \
+mvn spring-boot:run
+```
+
+### 3. 启动前端
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+前端访问地址：`http://127.0.0.1:5173`。
+
+---
+
 ## 开发落地文档
 
 - [数据库初始化 SQL](docs/database.sql)
