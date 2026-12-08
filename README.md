@@ -52,6 +52,7 @@ npm run dev
 
 ## 开发落地文档
 
+- [技术实现文档](docs/technical-implementation.md)
 - [数据库初始化 SQL](docs/database.sql)
 - [接口清单](docs/api-list.md)
 - [权限矩阵](docs/permission-matrix.md)
